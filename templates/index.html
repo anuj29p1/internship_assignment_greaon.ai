@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR-on-Video Demo</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>OCR-on-Video Demo</h1>
+            <p>Upload a video, process it, view OCR transcript, and download Excel report.</p>
+        </header>
+
+        <section class="upload-section card">
+            <div class="upload-controls">
+                <input type="file" id="videoInput" accept="video/*">
+                <button id="processBtn" class="btn primary-btn">Start Processing</button>
+            </div>
+            <div id="statusArea" class="status-area hidden">
+                <span class="status-label">Status:</span>
+                <span id="statusText">Waiting...</span>
+                <span id="taskIdDisplay" class="task-id"></span>
+            </div>
+        </section>
+
+        <main class="main-content hidden" id="mainContent">
+            <div class="video-column">
+                <div class="card video-card">
+                    <h2>Video Preview</h2>
+                    <video id="videoPlayer" controls width="100%">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class="card actions-card">
+                    <h2>Actions</h2>
+                    <button id="downloadExcelBtn" class="btn success-btn">Download Excel Report</button>
+                </div>
+            </div>
+
+            <div class="transcript-column">
+                <div class="card transcript-card">
+                    <div class="transcript-header">
+                        <h2>Transcript</h2>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search text...">
+                            <button id="searchBtn" class="btn secondary-btn">Search</button>
+                        </div>
+                    </div>
+                    <div class="transcript-list-container">
+                        <table class="transcript-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Text Snippet</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transcriptBody">
+                                <!-- Rows will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Full Text -->
+    <div id="textModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Full Text Segment</h3>
+            <div id="modalTextContent" class="modal-text"></div>
+            <div class="modal-footer">
+                <button id="closeModalBtn" class="btn secondary-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+
+</html>

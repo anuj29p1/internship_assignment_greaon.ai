@@ -1,0 +1,7 @@
+Flask
+opencv-python
+pytesseract
+pandas
+openpyxl
+python-Levenshtein
+pytest
